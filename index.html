@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R&D // OSINT_Nexus</title>
+    <style>
+        /* Підключення готичного шрифту для заголовка та моноширинного для тексту */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Share+Tech+Mono&display=swap');
+        
+        :root {
+            --bg-color: #080808;
+            --text-color: #c8c8c8;
+            --neon-green: #00ffcc;
+            --neon-purple: #9d00ff;
+            --border-color: #1a1a1a;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Share Tech Mono', monospace;
+            margin: 0;
+            padding: 40px;
+            /* Легке неонове світіння на фоні */
+            background-image: radial-gradient(circle at 50% 0%, rgba(157, 0, 255, 0.1) 0%, transparent 50%);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--neon-purple);
+            text-align: center;
+            text-shadow: 0 0 15px rgba(157, 0, 255, 0.6);
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+        }
+
+        .search-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        input[type="text"] {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--neon-purple);
+            color: var(--neon-green);
+            padding: 12px 25px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1em;
+            width: 100%;
+            max-width: 400px;
+            outline: none;
+            transition: box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus {
+            box-shadow: 0 0 15px rgba(157, 0, 255, 0.4);
+        }
+
+        input[type="text"]::placeholder {
+            color: #555;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(15, 15, 15, 0.8);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--neon-green);
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 20px rgba(157, 0, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .card h2 {
+            color: var(--neon-green);
+            font-size: 1.3em;
+            margin-top: 0;
+            border-bottom: 1px solid #222;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            margin: 12px 0;
+        }
+
+        a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        a::before {
+            content: "> ";
+            color: var(--neon-purple);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: var(--neon-green);
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>R&D // OSINT_NEXUS</h1>
+
+    <div class="search-container">
+        <input type="text" id="search" placeholder="Пошук інструменту (напр. amazon, email)..." onkeyup="filterTools()">
+    </div>
+
+    <div class="grid">
+        <!-- Блок Market Intelligence -->
+        <div class="card" data-tags="amazon e-commerce market sales helium jungle keepa">
+            <h2>Market Intelligence</h2>
+            <ul>
+                <li><a href="https://www.helium10.com/" target="_blank">Helium 10</a></li>
+                <li><a href="https://www.junglescout.com/" target="_blank">Jungle Scout</a></li>
+                <li><a href="https://keepa.com/" target="_blank">Keepa (Графіки цін)</a></li>
+                <li><a href="https://trends.google.com/" target="_blank">Google Trends</a></li>
+            </ul>
+        </div>
+
+        <!-- Блок Ланцюжків Постачання -->
+        <div class="card" data-tags="supply chain factory import china panjiva eximpedia">
+            <h2>Supply Chain OSINT</h2>
+            <ul>
+                <li><a href="https://www.importgenius.com/" target="_blank">ImportGenius (Митні бази)</a></li>
+                <li><a href="https://panjiva.com/" target="_blank">Panjiva</a></li>
+                <li><a href="https://www.eximpedia.app/" target="_blank">Eximpedia</a></li>
+            </ul>
+        </div>
+
+        <!-- Блок розвідки по людях/компаніях -->
+        <div class="card" data-tags="socmint social media email footprint maigret holehe mosint">
+            <h2>SOCMINT & Due Diligence</h2>
+            <ul>
+                <li><a href="https://github.com/soxoj/maigret" target="_blank">Maigret (Юзернейми)</a></li>
+                <li><a href="https://github.com/megadose/holehe" target="_blank">Holehe (Email OSINT)</a></li>
+                <li><a href="https://github.com/alpkeskin/mosint" target="_blank">Mosint (Глибокий Email аналіз)</a></li>
+                <li><a href="https://dnsdumpster.com/" target="_blank">DNSDumpster (Інфраструктура)</a></li>
+            </ul>
+        </div>
+
+        <!-- Блок парсингу -->
+        <div class="card" data-tags="scrape scraping extract data web octoparse">
+            <h2>Web Scraping & Automation</h2>
+            <ul>
+                <li><a href="https://www.octoparse.com/" target="_blank">Octoparse (Парсинг відгуків)</a></li>
+                <li><a href="https://apify.com/" target="_blank">Apify (Готові скрейпери)</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Простий скрипт для фільтрації карток за тегами
+        function filterTools() {
+            const input = document.getElementById('search').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach(card => {
+                const tags = card.getAttribute('data-tags');
+                const text = card.innerText.toLowerCase();
+                
+                if (tags.includes(input) || text.includes(input)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
